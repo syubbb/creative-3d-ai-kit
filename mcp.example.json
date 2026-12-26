@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "mcp-for-blender": {
+      "command": "uvx",
+      "args": ["mcp-for-blender"]
+    },
+    "shadcn": {
+      "command": "npx",
+      "args": ["shadcn@latest", "mcp"]
+    }
+  }
+}

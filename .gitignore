@@ -1,0 +1,18 @@
+# Installed upstream repositories (fetched by install.sh / install.ps1)
+vendor/
+
+# Local package dependencies and virtual environments
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# Local secrets & environment files
+.env
+.env.local
+.env.*.local
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+*.log

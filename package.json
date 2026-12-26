@@ -1,0 +1,21 @@
+{
+  "name": "creative-3d-ai-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Unified JavaScript dependencies for the Creative 3D & AI Dev Kit.",
+  "type": "module",
+  "scripts": {
+    "doctor": "bash scripts/doctor.sh",
+    "install:kit": "bash install.sh",
+    "install:full": "bash install.sh --profile full",
+    "update:kit": "bash install.sh --update",
+    "motion:list": "npx motion-primitives list",
+    "shadcn:mcp:claude": "npx shadcn@latest mcp init --client claude"
+  },
+  "dependencies": {
+    "00gamedevs-vfx": "file:./vendor/00GameDevs-VFX-Library",
+    "lucide-react": "^0.400.0",
+    "motion": "^11.12.0",
+    "three": "^0.188.0"
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "name": "creative-3d-ai-kit",
+  "version": "1.0.0",
+  "description": "One-command installer bundle for 3D, VFX, UI animation, Blender MCP, GNM, and AI agent dev resources.",
+  "homepage": "https://github.com/syubbb/creative-3d-ai-kit",
+  "profiles": {
+    "minimal": "Install unified npm deps (three, 00gamedevs-vfx, motion, lucide-react) + mcp-for-blender CLI + lightweight repos.",
+    "default": "Clone all open-source repos except the 1.7GB three.js source (installed via npm instead), install unified npm deps and mcp-for-blender CLI.",
+    "full": "Clone all 8 open-source repos including three.js source, install gods-eye-view npm deps, and set up google/GNM Python venv with editable install."
+  },
+  "items": [
+    {
+      "id": "mcp-for-blender",
+      "name": "MCP for Blender",
+      "originalUrl": "https://github.com/ahujasid/mcp-for-blender",
+      "repo": "https://github.com/ahujasid/mcp-for-blender.git",
+      "branch": "main",
+      "type": "python-mcp-and-addon",
+      "license": "GPL-3.0-or-later",
+      "approxSizeMb": 6.5,
+      "profiles": ["minimal", "default", "full"],
+      "install": {
+        "cli": "uv tool install mcp-for-blender",
+        "quickRun": "uvx mcp-for-blender",
+        "upstreamScript": "curl -LsSf https://www.mcp-for-blender.com/install.sh | sh",
+        "notes": "Requires Python >=3.10 and Blender for addon.py integration."
+      }
+    },
+    {
+      "id": "three.js",
+      "name": "Three.js",
+      "originalUrl": "https://github.com/mrdoob/three.js",
+      "repo": "https://github.com/mrdoob/three.js.git",
+      "branch": "dev",
+      "type": "js-3d-library",
+      "license": "MIT",
+      "approxSizeMb": 1719,
+      "profiles": ["full"],
+      "install": {
+        "npm": "npm install three",
+        "notes": "Installed via npm by default (~few MB). Full repository source (~1.7GB) is cloned only in the 'full' profile or with --with-threejs-source."
+      }
+    },
+    {
+      "id": "gods-eye-view",
+      "name": "God's Eye View",
+      "originalUrl": "https://github.com/bilawalsidhu/gods-eye-view",
+      "repo": "https://github.com/bilawalsidhu/gods-eye-view.git",
+      "branch": "main",
+      "type": "web-3d-globe-app",
+      "license": "MIT",
+      "approxSizeMb": 365,
+      "profiles": ["default", "full"],
+      "install": {
+        "engines": "node >=24.14.0 <25",
+        "command": "npm install",
+        "dev": "npm run dev",
+        "notes": "Requires Node 24 per package.json engines. Check .env.example for optional API keys."
+      }
+    },
+    {
+      "id": "awesome-opus-5-6-videos",
+      "name": "Awesome Opus 5.6 Videos & Prompts",
+      "originalUrl": "https://github.com/BeatAPI/awesome-opus-5-6-videos",
+      "repo": "https://github.com/BeatAPI/awesome-opus-5-6-videos.git",
+      "branch": "main",
+      "type": "prompt-gallery-repo",
+      "license": "MIT (tooling) / Editorial",
+      "approxSizeMb": 6.2,
+      "profiles": ["minimal", "default", "full"],
+      "install": {
+        "command": "npm test",
+        "notes": "Pure Markdown/JSON/scripts gallery of 201 projects and 23 verbatim prompts."
+      }
+    },
+    {
+      "id": "00gamedevs-vfx",
+      "name": "00GameDevs VFX Library (Three.js)",
+      "originalUrl": "https://00gamedevs.com/zh-TW/",
+      "repo": "https://github.com/00vchannel/00GameDevs-VFX-Library.git",
+      "branch": "main",
+      "type": "threejs-vfx-library",
+      "license": "MIT",
+      "approxSizeMb": 40,
+      "profiles": ["minimal", "default", "full"],
+      "install": {
+        "npm": "npm install file:./vendor/00GameDevs-VFX-Library",
+        "upstreamGitNpm": "npm install github:00vchannel/00GameDevs-VFX-Library",
+        "notes": "102 procedural Three.js VFX modules. Linked from vendor/00GameDevs-VFX-Library to avoid npm 12 EALLOWGIT restrictions. Peer dependency: three >=0.186.0."
+      }
+    },
+    {
+      "id": "react-bits",
+      "name": "React Bits",
+      "originalUrl": "https://github.com/DavidHDev/react-bits",
+      "repo": "https://github.com/DavidHDev/react-bits.git",
+      "branch": "main",
+      "type": "react-ui-components-registry",
+      "license": "MIT + Commons Clause v1.0",
+      "approxSizeMb": 605,
+      "profiles": ["default", "full"],
+      "install": {
+        "registry": "https://reactbits.dev/r/{name}.json",
+        "shadcnAdd": "npx shadcn@latest add @react-bits/SplitText-TS-TW",
+        "jsrepoAdd": "npx jsrepo@latest add https://reactbits.dev/r/SplitText-TS-TW",
+        "notes": "Commons Clause forbids redistributing the components in a bundle repo. Cloned directly from upstream on install, or pulled per-component via shadcn MCP registry."
+      }
+    },
+    {
+      "id": "motion-primitives",
+      "name": "Motion Primitives",
+      "originalUrl": "https://github.com/ibelick/motion-primitives",
+      "repo": "https://github.com/ibelick/motion-primitives.git",
+      "branch": "main",
+      "type": "react-motion-ui-kit",
+      "license": "MIT",
+      "approxSizeMb": 1.6,
+      "profiles": ["minimal", "default", "full"],
+      "install": {
+        "cli": "npx motion-primitives add <component-name>",
+        "list": "npx motion-primitives list",
+        "notes": "Built with motion and Tailwind CSS."
+      }
+    },
+    {
+      "id": "ai-sdk-agents",
+      "name": "AI SDK Agents",
+      "originalUrl": "https://www.aisdkagents.com/?utm_source=cult-ui&utm_medium=landing&utm_content=hero-link",
+      "repo": null,
+      "branch": null,
+      "type": "external-registry-hybrid",
+      "license": "Commercial / Free tier",
+      "approxSizeMb": 0,
+      "profiles": ["minimal", "default", "full"],
+      "install": {
+        "freeBlocks": "npx shadcn@latest add <free-block-name>",
+        "docs": "https://www.aisdkagents.com/docs/free-vs-pro",
+        "notes": "No public GitHub repo. Free Blocks/Skills are available via public CLI; Pro/Premium Blocks, AI Components, Templates, and Skills require signing in at aisdkagents.com for tokenized commands."
+      }
+    },
+    {
+      "id": "google-gnm",
+      "name": "Google GNM (Generative aNthropometric Model)",
+      "originalUrl": "https://github.com/google/GNM",
+      "repo": "https://github.com/google/GNM.git",
+      "branch": "main",
+      "type": "python-3d-human-model",
+      "license": "Apache-2.0",
+      "approxSizeMb": 387,
+      "profiles": ["default", "full"],
+      "install": {
+        "python": ">=3.12",
+        "venv": ".venv/gnm",
+        "editable": "pip install -e .",
+        "fullExtras": "pip install -e \".[all]\"",
+        "notes": "Optional heavy ML extras (JAX, PyTorch, TensorFlow, Mitsuba) and system deps (LLVM >= 15, ffmpeg). Use --with-gnm-all to install extras."
+      }
+    }
+  ]
+}
